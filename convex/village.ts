@@ -4,6 +4,7 @@ import { components } from './_generated/api';
 import { mutation, query } from './_generated/server';
 import { pieceKind } from './schema';
 import { countsByKind, piecesByKind } from './stats';
+import { maybeProclaim } from './mayor';
 import { isInTown, isReserved, isUnlocked } from '../shared/village';
 
 export const limits = new RateLimiter(components.rateLimiter, {
@@ -72,6 +73,7 @@ export const place = mutation({
     });
     const doc = (await ctx.db.get(id))!;
     await piecesByKind.insert(ctx, doc);
+    await maybeProclaim(ctx, total + 1);
     return { id, total: total + 1 };
   },
 });

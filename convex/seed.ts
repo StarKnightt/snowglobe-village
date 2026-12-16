@@ -42,6 +42,18 @@ export const clear = internalMutation({
       await piecesByKind.delete(ctx, doc);
       await ctx.db.delete(doc._id);
     }
-    return { removed: rows.length };
+    const notes = await ctx.db.query('proclamations').collect();
+    for (const n of notes) await ctx.db.delete(n._id);
+    return { removed: rows.length, proclamations: notes.length };
+  },
+});
+
+/** Removes the Mayor's proclamations only, leaving the village standing. */
+export const clearMayor = internalMutation({
+  args: {},
+  handler: async (ctx) => {
+    const notes = await ctx.db.query('proclamations').collect();
+    for (const n of notes) await ctx.db.delete(n._id);
+    return { removed: notes.length };
   },
 });

@@ -30,6 +30,8 @@ export function createHud(who: Me) {
   const next = root.querySelector<HTMLSpanElement>('#next')!;
   const tags = document.getElementById('tags')!;
   const nameEl = root.querySelector<HTMLButtonElement>('#me')!;
+  const mayorEl = root.querySelector<HTMLElement>('#mayor')!;
+  let mayorId = '';
 
   let pickCb: (k: PieceKind) => void = () => {};
   let rotateCb = () => {};
@@ -109,6 +111,22 @@ export function createHud(who: Me) {
         const locked = t < p.unlockAt;
         b.classList.toggle('locked', locked);
         b.querySelector('em')!.textContent = locked ? String(p.unlockAt) : '';
+      }
+    },
+    /** Shows the newest proclamation; a fresh one (not the one already there on load) gets a little flourish. */
+    setMayor(p: { id: string; text: string; total: number } | undefined) {
+      if (!p || p.id === mayorId) return;
+      const fresh = mayorId !== '';
+      mayorId = p.id;
+      mayorEl.querySelector('p')!.textContent = p.text;
+      mayorEl.querySelector('small span')!.textContent = ` \u00b7 at ${p.total} pieces`;
+      mayorEl.hidden = false;
+      if (fresh) {
+        mayorEl.animate(
+          [{ opacity: 0, transform: 'translateY(-8px) scale(0.98)' }, { opacity: 1, transform: 'none' }],
+          { duration: 520, easing: 'cubic-bezier(.2,.8,.2,1)' },
+        );
+        toast('The Mayor has spoken');
       }
     },
     setVillagers(list: Villager[]) {

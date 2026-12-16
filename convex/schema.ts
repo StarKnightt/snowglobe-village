@@ -15,4 +15,11 @@ export default defineSchema({
     villagerName: v.string(),
   }).index('by_cell', ['x', 'z']),
 
+  // Written by the Mayor agent (Mastra on Groq) when the village hits a milestone.
+  proclamations: defineTable({
+    text: v.string(),
+    total: v.number(),
+    model: v.string(),
+  }),
+
 });

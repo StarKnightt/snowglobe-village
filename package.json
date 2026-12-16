@@ -15,9 +15,11 @@
     "@convex-dev/batched-replay": "^0.1.2",
     "@convex-dev/presence": "^0.4.1",
     "@convex-dev/rate-limiter": "^0.5.0",
+    "@mastra/core": "^1.89.0",
     "@sentry/browser": "^11.27.0",
     "convex": "^1.51.2",
-    "three": "0.187.0"
+    "three": "0.187.0",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@types/three": "^0.187.0",

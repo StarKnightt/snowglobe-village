@@ -85,6 +85,18 @@ export function watchTotals(cb: (v: { counts: Record<PieceKind, number>; total: 
 
 export type PlaceResult = { ok: true } | { ok: false; code: string; by?: string; retryAfter?: number };
 
+export interface Proclamation {
+  id: string;
+  text: string;
+  total: number;
+  at: number;
+}
+
+/** The Mayor agent's proclamations, newest first. Everyone sees a new one the moment it is written. */
+export function watchMayor(cb: (rows: Proclamation[]) => void) {
+  return client().onUpdate(api.mayor.latest, {}, (rows) => cb(rows as Proclamation[]));
+}
+
 export async function place(who: Me, x: number, z: number, kind: PieceKind, rot: number): Promise<PlaceResult> {
   try {
     await client().mutation(

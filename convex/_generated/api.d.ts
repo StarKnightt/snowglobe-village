@@ -9,6 +9,8 @@
  */
 
 import type * as cursors from "../cursors.js";
+import type * as mayor from "../mayor.js";
+import type * as mayorAgent from "../mayorAgent.js";
 import type * as presence from "../presence.js";
 import type * as seed from "../seed.js";
 import type * as stats from "../stats.js";
@@ -22,6 +24,8 @@ import type {
 
 declare const fullApi: ApiFromModules<{
   cursors: typeof cursors;
+  mayor: typeof mayor;
+  mayorAgent: typeof mayorAgent;
   presence: typeof presence;
   seed: typeof seed;
   stats: typeof stats;

@@ -6,7 +6,7 @@ A cozy 3D snow-globe town that everyone online builds together, live.
 
 Open the page and you are a villager. Pick a cottage, pine, lamp or snowman, click the snow and it appears in the globe for every visitor at once. Bigger pieces (fences, the bakery, the chapel, the clock tower) unlock as the whole village grows. Shake the globe and the snow swirls up from the floor.
 
-Built for [Build Break](https://buildbreak.sh) Week 1 with **Convex** and **Sentry**.
+Built for [Build Break](https://buildbreak.sh) Week 1 with **Convex**, **Sentry** and **Mastra**.
 
 ## What it uses
 
@@ -25,6 +25,12 @@ Built for [Build Break](https://buildbreak.sh) Week 1 with **Convex** and **Sent
 - A `village.place` span for every build, metrics for placed and refused pieces, and a log line per build.
 - Errors, with the villager's generated name as the user.
 
+**Mastra** runs the Mayor (`convex/mayorAgent.ts`):
+
+- A Mastra `Agent` on Groq (`llama-3.3-70b-versatile`), called from a Convex Node.js action.
+- When a build lands the village on a milestone, the place mutation schedules the Mayor. It reads the piece counts and recent builders and writes a short proclamation to the `proclamations` table (`convex/mayor.ts`). Every open globe is subscribed to it, so the card under the title updates for everyone at once.
+- At most one proclamation every 45 seconds. Without `GROQ_API_KEY` set on the deployment the Mayor stays quiet and the game works the same.
+
 The rendering is three.js on WebGPU with TSL node materials: instanced pieces, snowfall and stirred-snow sprites, chimney smoke, and warm point lights inside the globe.
 
 ## Run it
@@ -35,7 +41,7 @@ pnpm exec convex dev     # creates a dev deployment and writes .env.local
 pnpm dev                 # http://127.0.0.1:5210
 ```
 
-Copy `.env.example` for the Sentry DSN (optional; without it Sentry stays off). `?demo=1` opens a seeded village with no backend at all.
+Copy `.env.example` for the Sentry DSN (optional; without it Sentry stays off). For the Mayor, set a Groq key on the Convex deployment: copy it, then `Get-Clipboard | pnpm exec convex env set GROQ_API_KEY`. `?demo=1` opens a seeded village with no backend at all.
 
 Seed an empty deployment so it does not open bare:
 

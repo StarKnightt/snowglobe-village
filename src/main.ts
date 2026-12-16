@@ -7,7 +7,7 @@ import { createWorld, GROUND_Y, shake, shakeAge, stirPhase } from './scene/globe
 import { PieceLayer, ghostOf, PIECE_SCALE } from './scene/pieces';
 import { glow } from './scene/materials';
 import { Smoke } from './scene/smoke';
-import { cursors, joinVillage, me, place, removePiece, watchPieces, watchTotals, type Piece } from './net';
+import { cursors, joinVillage, me, place, removePiece, watchMayor, watchPieces, watchTotals, type Piece } from './net';
 import { GRID_RADIUS, PIECES, isInTown, isReserved, isUnlocked, type PieceKind } from '../shared/village';
 import { createHud } from './ui';
 import { seedLayout } from '../shared/seedLayout';
@@ -129,6 +129,7 @@ async function boot() {
       hud.setTotals(t.total, t.counts);
     });
     joinVillage(who, (list) => hud.setVillagers(list));
+    watchMayor((rows) => hud.setMayor(rows[0]));
     net = cursors(who);
   }
   const others = new Map<string, THREE.Group>();
