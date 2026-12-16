@@ -1,0 +1,28 @@
+{
+  "name": "snowglobe-village",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5210 --strictPort",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 5211 --strictPort",
+    "typecheck": "tsc --noEmit"
+  },
+  "packageManager": "pnpm@10.18.3",
+  "dependencies": {
+    "@convex-dev/aggregate": "^0.4.1",
+    "@convex-dev/batched-replay": "^0.1.2",
+    "@convex-dev/presence": "^0.4.1",
+    "@convex-dev/rate-limiter": "^0.5.0",
+    "@sentry/browser": "^11.27.0",
+    "convex": "^1.51.2",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.187.0",
+    "playwright": "^1.66.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.4"
+  }
+}

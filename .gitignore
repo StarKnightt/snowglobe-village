@@ -1,0 +1,8 @@
+node_modules
+dist
+.env.local
+.env
+refs/
+.world-check/
+stills/
+*.log

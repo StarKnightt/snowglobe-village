@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Snowglobe Village</title>
+    <meta name="description" content="A tiny snowy village inside a glass globe that everyone online builds together, live." />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div id="tags"></div>
+    <div id="hud">
+      <header id="title">
+        <h1>Snowglobe Village</h1>
+        <p><span id="count">0</span> pieces built · <span id="next"></span></p>
+      </header>
+      <aside id="who">
+        <div id="people"></div>
+        <button id="me" title="Change your name"></button>
+      </aside>
+      <ol id="feed"></ol>
+      <div id="toast" role="status"></div>
+      <nav id="tray">
+        <div class="tools">
+          <button id="rotate" title="Turn piece (R)">
+            <svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg><span>Turn</span>
+          </button>
+          <button id="shake" title="Shake the globe (Space)">
+            <svg viewBox="0 0 24 24"><path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9"/></svg><span>Shake</span>
+          </button>
+        </div>
+      </nav>
+      <p id="hint">Click to build · right-drag to look around · scroll to zoom</p>
+    </div>
+    <div id="fail" hidden>
+      <h2>This globe needs WebGPU</h2>
+      <p></p>
+      <small>Try a recent Chrome or Edge on a computer with a graphics card.</small>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
