@@ -273,6 +273,29 @@ async function boot() {
   if (DEMO) Object.assign(window, { __shake: shakeIt });
   hud.ready();
   if (params.get('debug') === '1') Object.assign(window, { renderer, scene, camera, layer });
+  // ?rec=1: hooks for the scripted demo recording (tools/record.mjs). Nothing here changes the game.
+  if (params.get('rec') === '1') {
+    const v = new THREE.Vector3();
+    Object.assign(window, {
+      __rec: {
+        controls,
+        camera,
+        shake: shakeIt,
+        cellToScreen: (x: number, z: number) => {
+          v.set(x, GROUND_Y + 0.15, z).project(camera);
+          return [((v.x + 1) / 2) * innerWidth, ((1 - v.y) / 2) * innerHeight];
+        },
+        freeCells: () => {
+          const out: [number, number][] = [];
+          for (let x = -GRID_RADIUS; x <= GRID_RADIUS; x++)
+            for (let z = -GRID_RADIUS; z <= GRID_RADIUS; z++)
+              if (isInTown(x, z) && !isReserved(x, z) && !byCell.has(`${x},${z}`)) out.push([x, z]);
+          return out;
+        },
+        total: () => total,
+      },
+    });
+  }
 }
 
 /** String lights wound round the village tree's tiers, and a star on top. In the tree's own (pre-scale) space. */

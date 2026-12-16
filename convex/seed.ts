@@ -32,3 +32,16 @@ export const village = internalMutation({
     return { added };
   },
 });
+
+/** Empties the village, pieces and counts together. For resetting a dev deployment between demo takes. */
+export const clear = internalMutation({
+  args: {},
+  handler: async (ctx) => {
+    const rows = await ctx.db.query('pieces').collect();
+    for (const doc of rows) {
+      await piecesByKind.delete(ctx, doc);
+      await ctx.db.delete(doc._id);
+    }
+    return { removed: rows.length };
+  },
+});
