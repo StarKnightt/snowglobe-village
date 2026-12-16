@@ -3,9 +3,9 @@
 - **Project:** Snowglobe Village
 - **Event:** Build Break
 - **What it does:** A cozy 3D snow-globe town that everyone online builds together, live, one cottage, pine or lamp at a time.
-- **Live app:** not deployed
+- **Live app:** https://snowglobe-village.vercel.app
 - **Repo:** https://github.com/StarKnightt/snowglobe-village
-- **Frontend:** not deployed
+- **Frontend:** Vercel
 - **Convex deployment:** https://cheerful-warthog-471.convex.cloud
 - **Components:** @convex-dev/presence, @convex-dev/rate-limiter, @convex-dev/aggregate, @convex-dev/batched-replay
 - **Partner stack:** convex, sentry
@@ -13,7 +13,7 @@
 - **Auth:** none
 - **AI models:** none
 - **Started:** 2026-12-15T13:41:31Z
-- **Last updated:** 2026-12-16T14:50:41Z
+- **Last updated:** 2026-12-16T15:20:00Z
 
 ## Partner evidence
 
@@ -44,5 +44,6 @@ shows the town going up (`src/sentry.ts`, `src/main.ts`).
 
 ### 2026-12-16 - working tree
 Deployed the Convex functions to production and seeded it with 90 pieces signed
-"Seed" so the first visitor lands in a real town (`convex/seed.ts`). Added the
-README with honest notes on seeding and reused code.
+"Seed" so the first visitor lands in a real town (`convex/seed.ts`). Deployed the
+frontend to Vercel from the public repo. Added the README with honest notes on
+seeding and reused code.

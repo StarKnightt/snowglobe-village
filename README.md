@@ -2,6 +2,8 @@
 
 A cozy 3D snow-globe town that everyone online builds together, live.
 
+**Play:** https://snowglobe-village.vercel.app (needs a WebGPU browser: recent Chrome, Edge or Safari)
+
 Open the page and you are a villager. Pick a cottage, pine, lamp or snowman, click the snow and it appears in the globe for every visitor at once. Bigger pieces (fences, the bakery, the chapel, the clock tower) unlock as the whole village grows. Shake the globe and the snow swirls for everyone.
 
 Built for [Build Break](https://buildbreak.sh) Week 1 with **Convex** and **Sentry**.
