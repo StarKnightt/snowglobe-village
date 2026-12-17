@@ -10,7 +10,7 @@ declare const process: { env: Record<string, string | undefined> };
 
 type Snapshot = { counts: Record<string, number>; total: number; builders: string[]; previous: string[] };
 
-const MODEL = 'groq/llama-3.3-70b-versatile';
+const MODEL = 'groq/openai/gpt-oss-120b';
 
 // A Mastra agent running on Groq. It reads the village counts and writes one short proclamation,
 // which every open globe shows at once because the client subscribes to mayor.latest.
@@ -22,7 +22,7 @@ const mayor = new Agent({
     'Villagers from all over the internet build it together, one piece at a time.',
     'When asked, write ONE proclamation of at most 28 words, warm and a little whimsical,',
     'like a small-town mayor reading from a scroll. Mention something specific from the numbers',
-    '(the most common building, a rare one, or a new milestone) and, if given, thank one builder by name.',
+    '(the most common building, a rare one, or a new milestone) and, if given, thank one builder by name without saying what they built.',
     'No hashtags, no emoji, no quotation marks, no em dashes. Do not repeat earlier proclamations.',
   ].join(' '),
   model: MODEL,

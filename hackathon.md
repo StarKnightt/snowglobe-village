@@ -11,7 +11,7 @@
 - **Partner stack:** convex, sentry, mastra
 - **Convex features:** schema, indexes, queries, mutations, internal mutations, realtime queries, optimistic updates, registered components, scheduler, Node.js actions, environment variables
 - **Auth:** none
-- **AI models:** Groq llama-3.3-70b-versatile through Mastra (the Mayor)
+- **AI models:** Groq openai/gpt-oss-120b through Mastra (the Mayor)
 - **Started:** 2026-12-15T13:41:31Z
 - **Last updated:** 2026-12-16T17:10:00Z
 

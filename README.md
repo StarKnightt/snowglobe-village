@@ -27,7 +27,7 @@ Built for [Build Break](https://buildbreak.sh) Week 1 with **Convex**, **Sentry*
 
 **Mastra** runs the Mayor (`convex/mayorAgent.ts`):
 
-- A Mastra `Agent` on Groq (`llama-3.3-70b-versatile`), called from a Convex Node.js action.
+- A Mastra `Agent` on Groq (`openai/gpt-oss-120b`), called from a Convex Node.js action.
 - When a build lands the village on a milestone, the place mutation schedules the Mayor. It reads the piece counts and recent builders and writes a short proclamation to the `proclamations` table (`convex/mayor.ts`). Every open globe is subscribed to it, so the card under the title updates for everyone at once.
 - At most one proclamation every 45 seconds. Without `GROQ_API_KEY` set on the deployment the Mayor stays quiet and the game works the same.
 
