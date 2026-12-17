@@ -4,6 +4,7 @@
 - **Event:** Build Break
 - **What it does:** A cozy 3D snow-globe town that everyone online builds together, live, one cottage, pine or lamp at a time.
 - **Live app:** https://snowglobe-village.vercel.app
+- **Demo video:** https://youtu.be/AGcSiU9MsWI
 - **Repo:** https://github.com/StarKnightt/snowglobe-village
 - **Frontend:** Vercel
 - **Convex deployment:** https://cheerful-warthog-471.convex.cloud
