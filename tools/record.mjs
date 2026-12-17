@@ -179,13 +179,19 @@ if (SCENES.includes('duo')) {
   for (const p of [a, b]) await cam(p, ...CLOSE);
   await wait(3000);
   const used = new Set();
+  const marks = {};
+  let t0 = 0;
+  const mark = (k) => (marks[k] = +((Date.now() - t0) / 1000).toFixed(2));
   await screencast([a, b], 'duo', async () => {
+    t0 = Date.now();
     await wait(1200);
+    mark('firstBuild');
     // A builds; it appears for B. Then B builds; it appears for A.
     await build(a, used, 0);
     await wait(2600);
     await build(b, used, 2);
     await wait(2600);
+    mark('contest');
     // Both reach for the same cell at once: Convex lets one win.
     const s = (await spots(a, used))[1];
     used.add(`${s[0]},${s[1]}`);
@@ -193,6 +199,7 @@ if (SCENES.includes('duo')) {
     await wait(400);
     await Promise.all([a.mouse.click(s[2], s[3]), b.mouse.click(s[2], s[3])]);
     await wait(3000);
+    mark('climb');
     // Three more and the village reaches 120: the clock tower unlocks for everyone.
     await build(a, used, 0);
     await wait(1500);
@@ -206,12 +213,23 @@ if (SCENES.includes('duo')) {
       await wait(1800);
       n = await a.evaluate(() => window.__rec.total());
     }
+    mark('unlock');
     await wait(1500);
     await a.keyboard.press('8');
     await wait(600);
     await build(a, used, 0);
-    await wait(4000);
+    // 120 is a Mayor milestone: the Mastra agent on Groq writes a proclamation and both globes show it.
+    const shown = () => Promise.all([a, b].map((p) => p.evaluate(() => !document.querySelector('#mayor').hidden)));
+    for (let k = 0; !(await shown()).every(Boolean); k++) {
+      if (k > 80) throw new Error('the Mayor never spoke (is GROQ_API_KEY set on dev?)');
+      await wait(250);
+    }
+    mark('mayor');
+    await wait(6500);
+    mark('end');
   });
+  fs.writeFileSync(path.join(OUT, 'duo-marks.json'), JSON.stringify(marks, null, 2));
+  console.log('[marks]', JSON.stringify(marks));
   for (const p of [a, b]) if (p.errors.length) console.warn('[page errors]', p.errors);
   await a.context().close();
   await b.context().close();
